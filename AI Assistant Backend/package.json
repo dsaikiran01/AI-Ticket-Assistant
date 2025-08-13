@@ -1,7 +1,6 @@
 {
-  "name": "ai-ticket-assistant",
+  "name": "ai-assistant-backend",
   "version": "1.0.0",
-  "description": "",
   "main": "index.js",
   "type": "module",
   "scripts": {
@@ -24,5 +23,6 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.17.1",
     "nodemailer": "^7.0.5"
-  }
+  },
+  "description": ""
 }
