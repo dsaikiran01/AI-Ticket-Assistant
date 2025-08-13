@@ -8,11 +8,13 @@ import Tickets from './pages/tickets.jsx';
 import Login from './pages/login.jsx';
 import Signup from './pages/signup.jsx';
 import Admin from './pages/admin.jsx';
+import Navbar from './components/Navbar.jsx';
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
+      <Navbar />
       <Routes>
         <Route
           path="/"
