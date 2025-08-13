@@ -5,7 +5,7 @@ import {serve} from "inngest/express"
 
 import {inngest} from "./inngest/client.js"
 import {onUserSignup} from "./inngest/functions/on-signup.js"
-import {onTicketCretaed} from "./inngest/functions/on-ticket-create.js"
+import {onTicketCreated} from "./inngest/functions/on-ticket-create.js"
 import userRoutes from "./routes/user.js"
 import ticketRoutes from "./routes/ticket.js"
 
@@ -23,7 +23,7 @@ app.use("/api/tickets", ticketRoutes);
 
 app.use("/api/inngest", serve({
     client: inngest,
-    functions: [onUserSignup, onTicketCretaed]
+    functions: [onUserSignup, onTicketCreated]
 }));
 
 mongoose

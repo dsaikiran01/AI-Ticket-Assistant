@@ -7,8 +7,12 @@ export const signup = async (req, res) => {
     const { email, password, skills = [] } = req.body;
     try {
         const hashed = bcrypt.hash(password, 10);
+        console.log("completed hash")
+        console.log("email: ", email)
+        console.log("pswd: ", password)
+        console.log("skills: ", skills)
         const user = await User.create({ email, password: hashed, skills });
-
+console.log("completed user creation")
         // Fire inngest event
 
         await inngest.send({
@@ -17,12 +21,13 @@ export const signup = async (req, res) => {
                 email
             }
         });
-
+console.log("completed inngest send")
         const token = jwt.sign(
             { _id: user.id, role: user.role }, process.env.JWT_SECRET
         );
-
+console.log("completed token gen")
         res.json({ user, token });
+        console.log("completed res gen")
     } catch (error) {
         res.status(500).json({ error: "Signup failed", details: error.message });
     }

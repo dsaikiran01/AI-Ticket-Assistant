@@ -1,9 +1,9 @@
 import { NonRetriableError } from "inngest";
-import User from "../../models/user";
-import { inngest } from "../client";
-import { sendMail } from "../../utils/mailer";
+import User from "../../models/user.js";
+import { inngest } from "../client.js";
+import { sendMail } from "../../utils/mailer.js";
 import Ticket from "../../models/ticket.js"
-import analyseTicket from "../../utils/ai";
+import analyseTicket from "../../utils/ai.js";
 
 export const onTicketCreated = inngest.createFunction(
     {id: "on-ticket-created", retries: 2},
